@@ -72,7 +72,7 @@ time -->
 
 ## Template conventions
 
-Chosen: _not decided yet_
+Chosen: Kept NestJS modules, services, resolvers, GraphQL Code First and Prisma relation loading. Used a single application instead of the suggested microservices and CQRS architecture. Replaced floating-point money and in-memory locking recommendations with DECIMAL(18,2) and PostgreSQL row locks. Prisma Client is generated during Docker build and remains ignored by Git.
 
 <!-- OWNER: which conventions from .claude/skills you kept, changed or
 removed, and why -->
