@@ -15,6 +15,9 @@ export class MonthlyStatsType {
   month!: string;
 
   @Field()
+  currency!: string;
+
+  @Field()
   income!: string;
 
   @Field()
