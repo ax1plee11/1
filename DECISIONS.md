@@ -6,7 +6,7 @@ Why this project is built the way it is, in the owner's own words. Each
 
 ## Money type
 
-Chosen: `amount` is `Float` / `DOUBLE PRECISION`.
+Chosen: PostgreSQL DECIMAL(18,2); GraphQL String.
 
 <!-- OWNER: which type you store and return amounts as, and why; what the
 README output would look like with the other option -->
@@ -14,7 +14,7 @@ README output would look like with the other option -->
 
 ## Primary keys and seed data
 
-Chosen: `SERIAL` ids.
+Chosen: PostgreSQL SERIAL-compatible integer IDs (Prisma autoincrement).
 
 <!-- OWNER: what happens on the first insert after the seed, and how you
 handled it -->
@@ -22,7 +22,7 @@ handled it -->
 
 ## Balance and available
 
-Chosen: _not decided yet_
+Chosen: COMPLETED transactions affect balance; HELD outgoing transactions reduce available balance.
 
 <!-- OWNER: which transactions count towards balance and towards available
 (statuses, holds, parent_id), with an example from the data -->
@@ -30,7 +30,7 @@ Chosen: _not decided yet_
 
 ## Monthly stats
 
-Chosen: _not decided yet_
+Chosen: UTC calendar months; completed external transactions only, grouped by currency.
 
 <!-- OWNER: how months are cut (time zone), what counts as income and
 expense (own-account transfers, refunds, chargebacks), and what you do about
@@ -39,7 +39,7 @@ accounts in different currencies -->
 
 ## Mutations and concurrency
 
-Chosen: _not decided yet_
+Chosen: PostgreSQL transactions with SELECT FOR UPDATE row locks.
 
 <!-- OWNER: what stops two concurrent withdrawals or transfers from
 overdrawing an account when the app runs in two replicas -->
@@ -47,7 +47,7 @@ overdrawing an account when the app runs in two replicas -->
 
 ## Nested data in GraphQL
 
-Chosen: _not decided yet_
+Chosen: One Prisma user lookup with included account relations; monthly statistics calculated in memory.
 
 <!-- OWNER: how user -> accounts -> transactions / monthlyStats are loaded,
 and what queries hit the database for the README query (without
