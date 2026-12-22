@@ -1,10 +1,9 @@
-
-import { Field, Float, Int, ObjectType } from '@nestjs/graphql';
+import { Field, Int, ObjectType } from '@nestjs/graphql';
 
 @ObjectType()
 export class TransactionType {
-  @Field(() => Float)
-  amount!: number;
+  @Field()
+  amount!: string;
 
   @Field(() => Date)
   createdAt!: Date;
@@ -15,11 +14,11 @@ export class MonthlyStatsType {
   @Field()
   month!: string;
 
-  @Field(() => Float)
-  income!: number;
+  @Field()
+  income!: string;
 
-  @Field(() => Float)
-  expense!: number;
+  @Field()
+  expense!: string;
 
   @Field(() => Int)
   count!: number;
@@ -33,11 +32,11 @@ export class AccountType {
   @Field()
   currency!: string;
 
-  @Field(() => Float)
-  balance!: number;
+  @Field()
+  balance!: string;
 
-  @Field(() => Float)
-  available!: number;
+  @Field()
+  available!: string;
 
   @Field(() => [TransactionType])
   transactions!: TransactionType[];
