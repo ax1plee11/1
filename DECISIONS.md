@@ -64,7 +64,7 @@ start at the same time, and how you would make them run exactly once -->
 
 ## Dockerfile
 
-Chosen: _not decided yet_
+Chosen: Multi-stage Docker build using Node.js 22 Alpine. The builder installs dependencies, generates Prisma Client and compiles the application. The runner contains the compiled application, dependencies, Prisma schema and configuration. Development dependencies are currently included in the runner image; image size and startup time have not been measured.
 
 <!-- OWNER: what ends up in the final image and why; its size and start
 time -->
