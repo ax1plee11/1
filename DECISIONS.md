@@ -80,7 +80,7 @@ removed, and why -->
 
 ## What I delegated
 
-Chosen: _not decided yet_
+Chosen: The owner managed the repository and committed changes through GitHub. ChatGPT assisted with implementation guidance, code review, architecture decisions and verification of repository files. Runtime behavior still needs to be verified locally with Docker Compose.
 
 <!-- OWNER: what you wrote or decided yourself, what you delegated to a
 tool, and how you checked the result -->
