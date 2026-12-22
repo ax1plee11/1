@@ -56,7 +56,7 @@ transactions) -->
 
 ## Database initialization
 
-Chosen: _not decided yet_
+Chosen: A dedicated one-shot Docker Compose migrate service runs Prisma migrations after PostgreSQL becomes healthy and before either application replica starts. Application startup depends on successful migration completion.
 
 <!-- OWNER: how and where migrations run, what happens when two replicas
 start at the same time, and how you would make them run exactly once -->
