@@ -1,60 +1,30 @@
-###############################
-# Common defaults/definitions #
-###############################
 
-# Checks two given strings for equality.
-eq = $(if $(or $(1),$(2)),$(and $(findstring $(1),$(2)),\
-                                $(findstring $(2),$(1))),1)
+.PHONY: up down down-v build logs ps restart
 
+# Start the application in foreground.
+up:
+	docker compose up --build
 
+# Stop containers without deleting database data.
+down:
+	docker compose down
 
+# WARNING: Also deletes PostgreSQL data.
+down-v:
+	docker compose down --volumes
 
-###########
-# Aliases #
-###########
+# Build images.
+build:
+	docker compose build
 
-down: docker.down
+# Follow application logs.
+logs:
+	docker compose logs -f app
 
+# Show container status.
+ps:
+	docker compose ps
 
-up: docker.up
-
-
-
-
-###################
-# Docker commands #
-###################
-
-# Stop Docker Compose environment and remove all related containers.
-#
-# Usage:
-#	make docker.down
-
-docker.down:
-	-docker compose down --rmi=local -v
-
-
-# Run Docker Compose environment.
-#
-# Usage:
-#	make docker.up [( [background=no]
-#	                | background=yes [log=(no|yes)] )]
-
-docker.up: docker.down
-	docker compose up --build \
-		$(if $(call eq,$(background),yes),-d,--abort-on-container-exit)
-ifeq ($(background),yes)
-ifeq ($(log),yes)
-	docker compose logs -f
-endif
-endif
-
-
-
-
-##################
-# .PHONY section #
-##################
-
-.PHONY: down up \
-        docker.down docker.up
+# Restart application containers.
+restart:
+	docker compose restart app
